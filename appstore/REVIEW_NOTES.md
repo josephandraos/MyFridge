@@ -9,8 +9,8 @@ HOW TO TEST
 4. Settings > Notifications to configure reminders. A "Send Test Notification" button is provided.
 5. Add the MyFridge widget to the home screen to see items expiring soon.
 
-SUBSCRIPTION
-The free tier includes one receipt scan per month. "MyFridge Premium" (monthly or yearly, auto-renewing) removes the limit. Open the profile (person icon) or scan a second receipt to see the paywall.
+PRICE
+The app is completely free. There are no in-app purchases or subscriptions.
 
 PRIVACY
 All data stays on the device. The app makes no network requests of its own and has no analytics or advertising.

@@ -246,7 +246,7 @@ struct ReceiptScannerViewPro: View {
                     .foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.5), radius: 4)
                 
-                if !subscriptionManager.isPremium {
+                if FeatureFlags.premiumEnabled && !subscriptionManager.isPremium {
                     Text("\(subscriptionManager.remainingScans()) scans left")
                         .font(.system(size: 13))
                         .foregroundStyle(.yellow)

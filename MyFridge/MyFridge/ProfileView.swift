@@ -102,88 +102,90 @@ struct ProfileView: View {
                     }
                     .padding(.horizontal, 20)
                     
-                    // Premium/Subscription Section
-                    VStack(alignment: .leading, spacing: 16) {
-                        HStack {
-                            Image(systemName: "crown.fill")
-                                .font(.system(size: 20, weight: .semibold))
-                                .foregroundStyle(.yellow)
+                    if FeatureFlags.premiumEnabled {
+                        // Premium/Subscription Section
+                        VStack(alignment: .leading, spacing: 16) {
+                            HStack {
+                                Image(systemName: "crown.fill")
+                                    .font(.system(size: 20, weight: .semibold))
+                                    .foregroundStyle(.yellow)
                             
-                            Text("Premium")
-                                .font(.system(size: 22, weight: .bold))
-                                .foregroundStyle(.primary)
-                            
-                            Spacer()
-                        }
-                        .padding(.horizontal, 20)
-                        
-                        VStack(spacing: 16) {
-                            // Premium Card
-                            VStack(spacing: 16) {
-                                Image(systemName: "barcode.viewfinder")
-                                    .font(.system(size: 50))
-                                    .foregroundStyle(
-                                        LinearGradient(
-                                            colors: [.yellow, .orange],
-                                            startPoint: .topLeading,
-                                            endPoint: .bottomTrailing
-                                        )
-                                    )
-                                
-                                Text("Unlimited Receipt Scans")
-                                    .font(.system(size: 20, weight: .bold))
+                                Text("Premium")
+                                    .font(.system(size: 22, weight: .bold))
                                     .foregroundStyle(.primary)
-                                
-                                Text("Upgrade to Premium for unlimited access to our receipt scanner feature")
-                                    .font(.system(size: 15))
-                                    .foregroundStyle(.secondary)
-                                    .multilineTextAlignment(.center)
-                                    .padding(.horizontal, 20)
-                                
-                                if subscriptionManager.products.isEmpty {
-                                    ProgressView()
-                                        .padding()
-                                } else {
-                                    HStack(spacing: 20) {
-                                        if let monthly = monthlyProduct {
-                                            PricingOptionButton(
-                                                title: "Monthly",
-                                                price: monthly.displayPrice,
-                                                period: "/month"
-                                            ) {
-                                                selectedProduct = monthly
-                                            }
-                                        }
-                                        
-                                        if let yearly = yearlyProduct {
-                                            PricingOptionButton(
-                                                title: "Yearly",
-                                                price: yearly.displayPrice,
-                                                period: "/year",
-                                                badge: "Save 16%"
-                                            ) {
-                                                selectedProduct = yearly
-                                            }
-                                        }
-                                    }
-                                    .padding(.top, 8)
-                                    
-                                    Text("✨ Tap to unlock premium features")
-                                        .font(.system(size: 14, weight: .medium))
-                                        .foregroundStyle(.secondary)
-                                        .padding(.top, 8)
-                                }
+                            
+                                Spacer()
                             }
-                            .padding(.vertical, 24)
-                            .background(
-                                RoundedRectangle(cornerRadius: 20)
-                                    .fill(Color(.systemBackground))
-                                    .shadow(color: .black.opacity(0.1), radius: 10, y: 5)
-                            )
                             .padding(.horizontal, 20)
+                        
+                            VStack(spacing: 16) {
+                                // Premium Card
+                                VStack(spacing: 16) {
+                                    Image(systemName: "barcode.viewfinder")
+                                        .font(.system(size: 50))
+                                        .foregroundStyle(
+                                            LinearGradient(
+                                                colors: [.yellow, .orange],
+                                                startPoint: .topLeading,
+                                                endPoint: .bottomTrailing
+                                            )
+                                        )
+                                
+                                    Text("Unlimited Receipt Scans")
+                                        .font(.system(size: 20, weight: .bold))
+                                        .foregroundStyle(.primary)
+                                
+                                    Text("Upgrade to Premium for unlimited access to our receipt scanner feature")
+                                        .font(.system(size: 15))
+                                        .foregroundStyle(.secondary)
+                                        .multilineTextAlignment(.center)
+                                        .padding(.horizontal, 20)
+                                
+                                    if subscriptionManager.products.isEmpty {
+                                        ProgressView()
+                                            .padding()
+                                    } else {
+                                        HStack(spacing: 20) {
+                                            if let monthly = monthlyProduct {
+                                                PricingOptionButton(
+                                                    title: "Monthly",
+                                                    price: monthly.displayPrice,
+                                                    period: "/month"
+                                                ) {
+                                                    selectedProduct = monthly
+                                                }
+                                            }
+                                        
+                                            if let yearly = yearlyProduct {
+                                                PricingOptionButton(
+                                                    title: "Yearly",
+                                                    price: yearly.displayPrice,
+                                                    period: "/year",
+                                                    badge: "Save 16%"
+                                                ) {
+                                                    selectedProduct = yearly
+                                                }
+                                            }
+                                        }
+                                        .padding(.top, 8)
+                                    
+                                        Text("✨ Tap to unlock premium features")
+                                            .font(.system(size: 14, weight: .medium))
+                                            .foregroundStyle(.secondary)
+                                            .padding(.top, 8)
+                                    }
+                                }
+                                .padding(.vertical, 24)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 20)
+                                        .fill(Color(.systemBackground))
+                                        .shadow(color: .black.opacity(0.1), radius: 10, y: 5)
+                                )
+                                .padding(.horizontal, 20)
+                            }
                         }
+                        .padding(.top, 8)
                     }
-                    .padding(.top, 8)
                     
                     Spacer()
                         .frame(height: 40)

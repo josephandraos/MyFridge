@@ -32,20 +32,11 @@ Understands Canadian and Quebec grocery receipts and products, from lait and yog
 PRIVATE BY DESIGN
 Your items stay on your iPhone. Sign in with Apple, no ads, no tracking.
 
-FREE TO START
-Scan one receipt per month for free, and add items by hand as often as you like.
-
-MYFRIDGE PREMIUM (optional)
-Unlimited receipt scans with an auto-renewing subscription: $2.99 CAD per month or $29.99 CAD per year. Payment is charged to your Apple ID at confirmation of purchase. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period. Manage or cancel in your Apple ID settings.
+COMPLETELY FREE
+Scan as many receipts as you like and add items by hand whenever you want. No subscription and no in-app purchases.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://josephandraos.github.io/MyFridge/privacy.html#en
 
 ## What's New (version 1.0)
 First release. Scan receipts, track expiry dates, get reminders, and see what to eat first from your home screen.
-
-## Subscription display names and descriptions (App Store Connect > Subscriptions)
-| Product ID | Display name | Description |
-|---|---|---|
-| myfridge.premium.monthly | MyFridge Premium Monthly | Unlimited receipt scans |
-| myfridge.premium.yearly | MyFridge Premium Yearly | Unlimited receipt scans. Save 16%. |

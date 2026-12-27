@@ -142,57 +142,59 @@ struct ContentView: View {
                     .opacity(isAnimating ? 1 : 0)
                     .offset(x: isAnimating ? 0 : -20)
                     
-                    // Cookbook Button (Coming Soon - Premium Feature)
-                    Button(action: {}) {
-                        HStack(spacing: 16) {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 10)
-                                    .fill(Color(.systemGray5))
-                                    .frame(width: 46, height: 46)
+                    if FeatureFlags.premiumEnabled {
+                        // Cookbook Button (Coming Soon - Premium Feature)
+                        Button(action: {}) {
+                            HStack(spacing: 16) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .fill(Color(.systemGray5))
+                                        .frame(width: 46, height: 46)
                                 
-                                Image(systemName: "book.fill")
-                                    .font(.system(size: 20, weight: .semibold))
-                                    .foregroundStyle(.gray)
-                            }
-                            
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 6) {
-                                    Text("Cookbook")
-                                        .font(.system(size: 17, weight: .semibold))
-                                        .foregroundStyle(.secondary)
-                                    
-                                    // Premium badge
-                                    Text("PREMIUM")
-                                        .font(.system(size: 9, weight: .bold))
-                                        .foregroundStyle(.white)
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 2)
-                                        .background(
-                                            Capsule()
-                                                .fill(Color.orange.opacity(0.7))
-                                        )
+                                    Image(systemName: "book.fill")
+                                        .font(.system(size: 20, weight: .semibold))
+                                        .foregroundStyle(.gray)
                                 }
-                                
-                                Text("Coming soon")
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(.secondary)
-                            }
                             
-                            Spacer()
+                                VStack(alignment: .leading, spacing: 2) {
+                                    HStack(spacing: 6) {
+                                        Text("Cookbook")
+                                            .font(.system(size: 17, weight: .semibold))
+                                            .foregroundStyle(.secondary)
+                                    
+                                        // Premium badge
+                                        Text("PREMIUM")
+                                            .font(.system(size: 9, weight: .bold))
+                                            .foregroundStyle(.white)
+                                            .padding(.horizontal, 6)
+                                            .padding(.vertical, 2)
+                                            .background(
+                                                Capsule()
+                                                    .fill(Color.orange.opacity(0.7))
+                                            )
+                                    }
+                                
+                                    Text("Coming soon")
+                                        .font(.system(size: 13))
+                                        .foregroundStyle(.secondary)
+                                }
+                            
+                                Spacer()
+                            }
+                            .padding(16)
+                            .background(
+                                RoundedRectangle(cornerRadius: 16)
+                                    .fill(Color(.systemBackground))
+                                    .shadow(color: .black.opacity(0.05), radius: 8, y: 2)
+                            )
+                            .opacity(0.85)
                         }
-                        .padding(16)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color(.systemBackground))
-                                .shadow(color: .black.opacity(0.05), radius: 8, y: 2)
-                        )
-                        .opacity(0.85)
+                        .disabled(true)
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 24)
+                        .opacity(isAnimating ? 1 : 0)
+                        .offset(x: isAnimating ? 0 : -20)
                     }
-                    .disabled(true)
-                    .buttonStyle(.plain)
-                    .padding(.horizontal, 24)
-                    .opacity(isAnimating ? 1 : 0)
-                    .offset(x: isAnimating ? 0 : -20)
                 }
                 .padding(.bottom, 16)
                 

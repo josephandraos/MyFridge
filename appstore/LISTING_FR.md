@@ -32,20 +32,11 @@ Comprend les reçus et les produits d'épicerie canadiens et québécois, du lai
 PRIVÉ PAR CONCEPTION
 Vos articles restent sur votre iPhone. Connexion avec Apple, aucune publicité, aucun pistage.
 
-GRATUIT POUR COMMENCER
-Numérisez un reçu par mois gratuitement et ajoutez des articles à la main autant que vous le voulez.
-
-MYFRIDGE PREMIUM (facultatif)
-Numérisations de reçus illimitées avec un abonnement à renouvellement automatique : 2,99 $ CA par mois ou 29,99 $ CA par année. Le paiement est débité de votre identifiant Apple à la confirmation de l'achat. L'abonnement se renouvelle automatiquement, à moins d'être annulé au moins 24 heures avant la fin de la période en cours. Gérez-le ou annulez-le dans les réglages de votre identifiant Apple.
+ENTIÈREMENT GRATUIT
+Numérisez autant de reçus que vous le voulez et ajoutez des articles à la main quand bon vous semble. Aucun abonnement et aucun achat intégré.
 
 Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Politique de confidentialité : https://josephandraos.github.io/MyFridge/privacy.html#fr
 
 ## Nouveautés (version 1.0)
 Première version. Numérisez vos reçus, suivez les dates d'expiration, recevez des rappels et voyez quoi manger en premier depuis votre écran d'accueil.
-
-## Noms et descriptions des abonnements (App Store Connect > Abonnements)
-| Identifiant du produit | Nom affiché | Description |
-|---|---|---|
-| myfridge.premium.monthly | MyFridge Premium mensuel | Numérisations de reçus illimitées |
-| myfridge.premium.yearly | MyFridge Premium annuel | Numérisations de reçus illimitées. Économisez 16 %. |

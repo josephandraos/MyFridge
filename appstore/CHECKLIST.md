@@ -1,5 +1,7 @@
 # MyFridge: path to the App Store
 
+> **First release is completely free** (`FeatureFlags.premiumEnabled = false`). Skip every subscription step below: no Paid Apps Agreement, tax form or subscriptions are needed.
+
 Status of each item: **DONE** (in this repo), **YOU** (needs your Apple account, a Mac, or your decision).
 
 ## 0. Already done in the code

@@ -54,6 +54,9 @@ class SubscriptionManager: ObservableObject {
     private var updateListenerTask: Task<Void, Error>?
     
     init() {
+        // Free release: nothing to load from the App Store and nothing to count
+        guard FeatureFlags.premiumEnabled else { return }
+        
         // Load scan count
         loadScanCount()
         
@@ -79,8 +82,8 @@ class SubscriptionManager: ObservableObject {
     
     /// Check if user can scan a receipt
     func canUserScan() -> Bool {
-        if isPremium {
-            return true // Premium users have unlimited scans
+        if !FeatureFlags.premiumEnabled || isPremium {
+            return true // Free release or Premium: unlimited scans
         }
         
         return scansThisMonth < maxFreeScans
@@ -88,7 +91,7 @@ class SubscriptionManager: ObservableObject {
     
     /// Increment scan count when user scans a receipt
     func incrementScanCount() {
-        guard !isPremium else { return } // Don't track for premium users
+        guard FeatureFlags.premiumEnabled, !isPremium else { return } // Only the limited free tier counts scans
         
         scansThisMonth += 1
         UserDefaults.standard.set(scansThisMonth, forKey: scansCountKey)
