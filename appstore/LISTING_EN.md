@@ -39,7 +39,7 @@ MYFRIDGE PREMIUM (optional)
 Unlimited receipt scans with an auto-renewing subscription: $2.99 CAD per month or $29.99 CAD per year. Payment is charged to your Apple ID at confirmation of purchase. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period. Manage or cancel in your Apple ID settings.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: [YOUR PRIVACY POLICY URL]
+Privacy Policy: https://josephandraos.github.io/MyFridge/privacy.html#en
 
 ## What's New (version 1.0)
 First release. Scan receipts, track expiry dates, get reminders, and see what to eat first from your home screen.

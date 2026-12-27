@@ -13,29 +13,14 @@ Status of each item: **DONE** (in this repo), **YOU** (needs your Apple account,
 - DONE Privacy policy + support pages in `docs/` (English and French)
 - DONE Listing text in `LISTING_EN.md` / `LISTING_FR.md`
 
-## 1. Fill the placeholders (YOU, 10 minutes)
-1. `MyFridge/MyFridge/AppLinks.swift`: replace `support@example.com` with a mailbox you read.
-2. `docs/privacy.html` and `docs/index.html`: replace `[YOUR SUPPORT EMAIL]` / `[VOTRE COURRIEL DE SOUTIEN]`.
-3. Both listing files: replace `[YOUR PRIVACY POLICY URL]` once step 2 is live.
+## 1. Placeholders: DONE
+Support email `support.myfridgeapp@gmail.com` is in the app and the web pages. The privacy policy URL is in both listing files.
 
-## 2. Host the privacy policy for free (YOU, 5 minutes)
-GitHub repo > Settings > Pages > Source: **Deploy from a branch** > Branch `main`, folder `/docs` > Save.
-Your URLs will be:
+## 2. Privacy and support pages: DONE (GitHub Pages, `main` branch, `/docs`)
 - Support URL: `https://josephandraos.github.io/MyFridge/`
 - Privacy Policy URL: `https://josephandraos.github.io/MyFridge/privacy.html`
 
-### Put the in-app privacy link back (needed for subscriptions)
-Apple guideline 3.1.2 requires working Privacy Policy and Terms links **inside** an app that sells auto-renewing subscriptions. They were removed on request; restore them once the URL above works:
-
-`AppLinks.swift`, add:
-```swift
-static let privacyPolicy = URL(string: "https://josephandraos.github.io/MyFridge/privacy.html")!
-```
-`PremiumFeaturesSheet.swift`, inside the `HStack` with "Terms of Use", add:
-```swift
-Link("Privacy Policy", destination: AppLinks.privacyPolicy)
-```
-(Optional) a "Privacy Policy" row in `SettingsView` next to "Terms of Service". Add the French text "Politique de confidentialité" for the key "Privacy Policy" in `Localizable.xcstrings`.
+The in-app Privacy Policy links (subscription screen and Settings) are in place.
 
 ## 3. Apple Developer portal (YOU)
 - Identifiers: make sure `johnmorchaw.MyFridge` and `johnmorchaw.MyFridge.MyFridgeWidget` exist.
@@ -76,7 +61,7 @@ Link("Privacy Policy", destination: AppLinks.privacyPolicy)
 4. Recommended first: send the build to **TestFlight** and scan 5 to 6 real receipts for a few days. Real receipts will expose scanner problems my synthetic test receipts could not.
 
 ## 7. Things most likely to cause a rejection
-- Missing in-app Privacy Policy link next to the subscription (section 2).
+- A broken Privacy Policy link: keep GitHub Pages turned on.
 - The paywall promises something that does not exist (already cleaned up).
 - A crash on launch because the App Group is not enabled on both targets (section 4, step 2).
 - Reviewer cannot reach the scanner: see `REVIEW_NOTES.md`; attach a sample receipt.

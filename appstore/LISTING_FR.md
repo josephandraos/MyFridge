@@ -39,7 +39,7 @@ MYFRIDGE PREMIUM (facultatif)
 Numérisations de reçus illimitées avec un abonnement à renouvellement automatique : 2,99 $ CA par mois ou 29,99 $ CA par année. Le paiement est débité de votre identifiant Apple à la confirmation de l'achat. L'abonnement se renouvelle automatiquement, à moins d'être annulé au moins 24 heures avant la fin de la période en cours. Gérez-le ou annulez-le dans les réglages de votre identifiant Apple.
 
 Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Politique de confidentialité : [URL DE VOTRE POLITIQUE DE CONFIDENTIALITÉ]
+Politique de confidentialité : https://josephandraos.github.io/MyFridge/privacy.html#fr
 
 ## Nouveautés (version 1.0)
 Première version. Numérisez vos reçus, suivez les dates d'expiration, recevez des rappels et voyez quoi manger en premier depuis votre écran d'accueil.
