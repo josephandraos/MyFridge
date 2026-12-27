@@ -3,7 +3,7 @@
 Copiez chaque bloc dans App Store Connect (langue : français canadien). Les limites de caractères sont celles d'Apple.
 
 ## Nom (max 30)
-MyFridge
+MyFridge : suivi du frigo
 
 ## Sous-titre (max 30)
 Gaspillez moins, économisez

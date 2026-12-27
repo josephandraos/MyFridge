@@ -3,7 +3,7 @@
 Copy each block into App Store Connect. Character limits are Apple's.
 
 ## Name (max 30)
-MyFridge
+MyFridge Food Tracker
 
 ## Subtitle (max 30)
 Waste less. Save more.

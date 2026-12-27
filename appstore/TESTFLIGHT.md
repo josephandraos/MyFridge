@@ -21,7 +21,7 @@ Needed so the build machine can sign the app.
 3. Developer account > **Devices** > **+** > iOS, paste the UDID.
 
 ## 4. Create the app record
-<https://appstoreconnect.apple.com> > **Apps** > **+** > **New App**: iOS, name `MyFridge`, bundle ID `johnmorchaw.MyFridge`, SKU `myfridge-001`.
+<https://appstoreconnect.apple.com> > **Apps** > **+** > **New App**: iOS, name `MyFridge Food Tracker`, bundle ID `johnmorchaw.MyFridge`, SKU `myfridge-001`.
 
 ## 5. Create the API key
 App Store Connect > **Users and Access** > **Integrations** > **App Store Connect API** > **Team Keys** > **+**.

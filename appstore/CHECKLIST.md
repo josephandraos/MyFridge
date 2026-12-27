@@ -36,7 +36,7 @@ The in-app Privacy Policy links (subscription screen and Settings) are in place.
 5. StoreKit testing: Edit Scheme > Run > Options > StoreKit Configuration = `Products.storekit`, then try both subscriptions.
 
 ## 5. App Store Connect (YOU)
-1. **My Apps > + > New App.** Platform iOS, name `MyFridge`, primary language English (Canada) *or* French (Canada), bundle ID `johnmorchaw.MyFridge`, any SKU (e.g. `myfridge-001`).
+1. **My Apps > + > New App.** Platform iOS, name `MyFridge Food Tracker`, primary language English (Canada) *or* French (Canada), bundle ID `johnmorchaw.MyFridge`, any SKU (e.g. `myfridge-001`).
 2. **Subscriptions:** create group `Premium`, then two auto-renewable subscriptions with these **exact** Product IDs:
    - `myfridge.premium.monthly`, 1 month, 2.99 CAD
    - `myfridge.premium.yearly`, 1 year, 29.99 CAD
