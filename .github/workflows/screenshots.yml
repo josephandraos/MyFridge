@@ -1,0 +1,81 @@
+name: App Store screenshots
+
+# Manual only. Builds the app for the simulator, fills it with sample food and
+# saves English and French screenshots as a downloadable artifact.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      # No signing: the simulator does not need certificates, so no secrets are used here
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project MyFridge/MyFridge.xcodeproj \
+            -scheme MyFridge \
+            -configuration Debug \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee xcodebuild.log | grep -E "error:|\*\* BUILD"
+
+      - name: Take screenshots
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/MyFridge.app
+          BUNDLE=johnmorchaw.MyFridge
+          mkdir -p screenshots
+
+          # 6.3-inch and 6.9-inch iPhones
+          for DEVICE in "iPhone 17" "iPhone 17 Pro Max"; do
+            UDID=$(xcrun simctl list devices available -j | DEVICE="$DEVICE" python3 -c '
+          import json, os, re, sys
+          found = []
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              m = re.search(r"SimRuntime\.iOS-(\d+)-(\d+)", runtime)
+              if m:
+                  found += [((int(m.group(1)), int(m.group(2))), d["udid"]) for d in devices if d["name"] == os.environ["DEVICE"]]
+          if not found:
+              sys.exit("No simulator named " + os.environ["DEVICE"])
+          print(max(found)[1])
+          ')
+            xcrun simctl boot "$UDID"
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+            xcrun simctl install "$UDID" "$APP"
+
+            for LANGUAGE in en-CA fr-CA; do
+              N=1
+              for SCREEN in home items edit; do
+                xcrun simctl terminate "$UDID" "$BUNDLE" || true
+                xcrun simctl launch "$UDID" "$BUNDLE" -screenshot "$SCREEN" -AppleLanguages "($LANGUAGE)" -AppleLocale "${LANGUAGE/-/_}"
+                sleep 10
+                xcrun simctl io "$UDID" screenshot "screenshots/${DEVICE// /-}_${LANGUAGE}_${N}_${SCREEN}.png"
+                N=$((N+1))
+              done
+            done
+            xcrun simctl shutdown "$UDID"
+          done
+
+          sips -g pixelWidth -g pixelHeight screenshots/*.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          retention-days: 14

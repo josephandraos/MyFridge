@@ -424,6 +424,13 @@ struct ItemsListView: View {
                     EditItemView(item: item)
                 }
             }
+            #if DEBUG
+            .onAppear {
+                if ScreenshotScreen.requested == .items {
+                    expandedCategories = Set(ItemCategory.allCases)
+                }
+            }
+            #endif
         }
     }
 
